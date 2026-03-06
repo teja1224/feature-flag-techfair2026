@@ -1,0 +1,41 @@
+GET http://localhost:4004/odata/v4/flag/evaluateAllFlags
+Content-Type: application/json
+
+
+### multiple flags
+@ff_uri = https://feature-flags.cfapps.us10.hana.ondemand.com
+@auth = sbss_ghz4y1joj5mijywrhjhwfz3aqpuxkrqoohckjsda7ly3yzo1mggjybqrmeddhfm2wwe=:aa_xTz+fBN8LephT08e/8oXQ7o96C0=
+GET https://feature-flags.cfapps.us10.hana.ondemand.com/api/v2/evaluateset?flag=flag1&flag=flag2
+Authorization: Basic sbss_ghz4y1joj5mijywrhjhwfz3aqpuxkrqoohckjsda7ly3yzo1mggjybqrmeddhfm2wwe=:aa_xTz+fBN8LephT08e/8oXQ7o96C0=
+Content-Type: application/json
+
+###
+
+GET {{ff_uri}}/api/v2/evaluateset?flag=flag1&flag=flag2
+Authorization: Basic {{auth}}
+Content-Type: application/json
+
+### create flag
+
+POST {{ff_uri}}/api/v1/features
+Authorization: Basic {{auth}}
+Content-Type: application/json
+
+{
+  "id": "manual-api-flag-1",
+  "name": "ManualAPIFlag1",
+  "type": "boolean",
+  "enabled": true,
+  "variations": [
+    {"value": true, "name": "On"},
+    {"value": false, "name": "Off"}
+  ]
+}
+
+###all flags export
+GET {{ff_uri}}/api/v1/features/export
+Authorization: Basic {{auth}}
+
+### Try to Delete a flag
+DELETE {{ff_uri}}/api/v1/features
+Authorization: Basic {{auth}}

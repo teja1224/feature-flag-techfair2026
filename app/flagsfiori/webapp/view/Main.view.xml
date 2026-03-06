@@ -1,0 +1,57 @@
+<mvc:View controllerName="com.flagsfiori.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m">
+    <Page title="BTP Feature Flag Demo">
+        <content>
+            <Table id="productTable" items="{path: '/Products', sorter: {path: 'Discount',descending: true,group: false}}">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="Live Product Catalog" />
+                        <ToolbarSpacer />
+                        <Text text="Last Sync: {settings>/lastUpdated}" />
+                         <Button 
+                            icon="sap-icon://add" 
+                            text="Create" 
+                            type="Emphasized" 
+                            press=".onPressCreate" 
+                            visible="{= ${/CrudFlags/Create} === 'Y' }" />
+                         <Button 
+                            icon="sap-icon://delete" 
+                            text="Delete" 
+                            type="Reject" 
+                            press=".onPressRemove"
+                            visible="{= ${/CrudFlags/Delete} === 'Y' }" />
+                         <Button 
+                            icon="sap-icon://refresh" 
+                            text="Sync Flags" 
+                            type="Emphasized" 
+                            press=".onRefreshPress" />
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column><Text text="Product" /></Column>
+                    <Column hAlign="End"><Text text="Description" /></Column>
+                    <Column hAlign="End"><Text text="Base Price" /></Column>
+                    <Column hAlign="Center"><Text text="Discount" /></Column>
+                    <Column hAlign="End"><Text text="Net Price" /></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <ObjectIdentifier title="{Name}" text=""/>
+                            <Text text="{Desc}" />
+                            <ObjectNumber
+                                number="{Price}"
+                                unit="{Currency}"
+                                state="{= ${Price} &lt; 1000 ? 'Success' : 'Error' }" />                           
+                            <Text text="{Discount}%" />
+                            <ObjectNumber
+                                number="{FinalPrice}"
+                                unit="{Currency}"
+                                emphasized="true" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
